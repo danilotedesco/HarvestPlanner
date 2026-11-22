@@ -1,0 +1,6 @@
+field,block,season,harvest_date,harvest_method,area_ha,total_kg,us1_kg,canner_kg,jumbo_kg,cull_kg,crew_size,hours_per_worker,equipment,delay_hours,delay_reason,data_source,notes
+AREA_2,North,2026,2026-09-25,progressive,1.2,38412,27851,5550,3223,1788,40,9.0,2-row chain digger + bins,0.0,,synthetic demo,SYNTHETIC - workflow demonstration only
+AREA_2,North,2026,2026-09-26,progressive,1.25,41897,29625,5323,4267,2682,40,9.0,2-row chain digger + bins,0.0,,synthetic demo,SYNTHETIC - workflow demonstration only
+AREA_2,North,2026,2026-09-28,progressive,0.95,32734,22446,5724,3079,1486,40,8.0,2-row chain digger + bins,3.0,"rain shower, soil too wet",synthetic demo,SYNTHETIC - workflow demonstration only
+AREA_2,North,2026,2026-09-29,progressive,1.3,41927,27196,8206,3932,2592,40,9.0,2-row chain digger + bins,0.0,,synthetic demo,SYNTHETIC - workflow demonstration only
+AREA_2,North,2026,2026-09-30,progressive,0.68,22898,16754,2702,2117,1325,40,9.0,2-row chain digger + bins,0.0,,synthetic demo,SYNTHETIC - workflow demonstration only

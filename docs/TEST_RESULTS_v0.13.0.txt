@@ -1,0 +1,90 @@
+SWEET POTATO HARVEST PLANNER v0.13.0 — TEST AND CHECK RESULTS
+Date: 2026-11-20
+Environment: Linux container, Python 3.13, Streamlit 1.67.0, pandas 3, Chromium (Playwright, headless).
+
+1. AUTOMATED TESTS
+   python -m pytest  ->  291 passed (about 1 min 50 s)
+   Run twice: in the working folder, and again from a fresh unzip of
+   sweetpotato_progressive_harvest_v0.13.0.zip (291 passed both times).
+
+   New: tests/test_v0130.py (34 tests)
+   - Bundled research data loads for both areas: 14 summer / 13 winter acquisitions, 123 / 100 sampling
+     points, NDVI at the points for every acquisition.
+   - Full-field NDVI maps exist exactly where they were saved (summer image 4; winter images 1-13); no
+     missing pixels; one NDVI colour scale (0.10-0.85).
+   - Dates and GDD agree across acquisitions, point NDVI and yield-map files; Table 4 means equal the
+     saved point values.
+   - The NDVI stored with each yield map equals the full-field NDVI of its own acquisition
+     (Area 1: image 4, 9 Mar 2018, 355.76 GDD; Area 2: image 11, 5 Sep 2018, 544.49 GDD).
+   - Winter image 12 date conflict and the 4 winter images before the article's planting date are flagged
+     and left unchanged (870 GDD kept as published).
+   - Coordinates: sampling points at about 50.43 W, 22.02 S (Herculandia, SP), inside the field grid; the two
+     fields share no cell.
+   - Accuracy values shown in the app recomputed from all 20 saved train/test splits (rf_all_repeats.csv):
+                                         Area 1 (summer)      Area 2 (winter)
+       typical test MAE (median)         5.85 t/ha            5.94 t/ha
+       middle half (q25-q75)             5.61-6.12            5.31-6.88
+       field-average baseline (median)   8.81 t/ha            6.40 t/ha
+       median test R2                    0.43                 -0.10
+       map model: train CV / test MAE    4.87 / 7.51          5.43 / 8.04
+       published AutoML (reference)      XRT 2.63 / 5.61      XGBoost 4.61 / 5.83
+     The app reads the summary tables; the test confirms they equal the recomputation (to 1e-6).
+   - Yield maps: RF mean 22.06 / 36.98 t/ha (total 353.6 / 596.9 t); kriging mean 22.21 / 36.28 t/ha.
+   - Gompertz: saved curves equal the formula with the saved parameters; M = 322.7 / 308.6 GDD,
+     Dx = 191.5 / 186.8, Dy = 453.9 / 430.4; Dx = M - ln((3+sqrt5)/2)/k; stage limits 200 / 500 GDD.
+   - Navigation: two sections, eleven pages, "Step N of 11"; every research page renders for both areas
+     with the footer and no Google, API-key or upload content; maps and charts have inline data only.
+   - Next chain clicked end to end: Field location -> Weather and GDD -> NDVI monitoring -> Crop growth ->
+     Yield estimation -> Field overview -> Define harvest zones -> Inspect -> Harvest plan -> Harvest outlook
+     -> Reports. Every button is the v0.12.0 primary button with the arrow icon; Reports has none.
+   - NDVI page: reference date by default; a summer date without a full-field map shows the 123 sampling
+     points and the "not available" note; a winter cloud-flagged date shows the flag.
+   - Weather page: one GDD chart only; both winter date issues stated.
+   - Yield page: metrics equal the verified values; "Use with caution" only for Area 2; planning source
+     defaults to the interpolated map.
+   - Yield source: the default (kriging) plan for Area 1, 3 zones still gives 14,239 boxes. With the NDVI-based
+     estimate, for BOTH areas: planner cells carry the RF map; field production, zone production, plan boxes
+     (= production / 25 kg), working days, Field overview headline and class table, Harvest outlook and the PDF
+     all use it. Switching back restores the kriging results exactly. Sources are never mixed (error if a cell
+     has no estimate).
+
+   Updated on purpose (navigation change): 5 existing tests - start page is now Field location, page list has
+   11 pages, Field overview / Next-chain / class-table tests open Field overview first, step text "Step N of 11".
+   No calculation test was changed.
+
+2. PDF REPORT (Sweet Potato Harvest Plan, 3 zones, 12 workers, 120 boxes per person per day)
+   Generated from the unzipped copy and inspected visually (all 5 pages of the NDVI Area 1 report; page 1 of
+   the others). All 5 pages, footer and version v0.13.0.
+                          area      avg yield   production   boxes    active time   calendar
+     Area 1, default      16.03 ha  22.2 t/ha   356.0 t      14,239   9.9 days      13 days   (same as v0.12.0)
+     Area 2, default      16.14 ha  36.3 t/ha   585.6 t      23,424   16.3 days     21 days
+     Area 1, NDVI-based   16.03 ha  22.1 t/ha   353.6 t      14,145   9.8 days      13 days
+     Area 2, NDVI-based   16.14 ha  37.0 t/ha   596.9 t      23,875   16.6 days     21 days
+   With the NDVI-based estimate the PDF says "NDVI-based estimate (research)", gives the model, dates and
+   limits in Field overview and in Assumptions and limitations, and lists the samples as "measured samples
+   (model training)".
+
+3. SCREENSHOTS (Chromium, all 11 pages at 1440x900 and 1024x768, viewport and full page; plus Area 2 research
+   pages, a summer date without a full-field map, the kriging view, and planning with the NDVI source)
+   - No page errors in the browser console on any run.
+   - Before/after comparison of the six original planning pages against the v0.12.0 screenshots (default
+     yield map, same plan settings): same page heights at both sizes; outside the sidebar, the only changed
+     pixels are the step counter ("Step 1 of 6" -> "Step 6 of 11"), the version in the footer and, on
+     Reports, the PDF preview (it prints v0.13.0). The sidebar now has the two sections.
+   - At 1024x768 the research pages stack like the planning pages (map above panel).
+
+4. WHAT COULD NOT BE DONE OR CHECKED
+   - Not run on macOS / VS Code or with the exact package versions of your venv; only in the Linux
+     container with Streamlit 1.67. Browsers other than headless Chromium (Safari, Firefox) were not tried.
+   - Hover tooltips and pan/zoom were not checked visually; tooltip content is checked in the chart specs.
+   - The research results were not re-derived: no Earth Engine extraction and no Random Forest retraining.
+     The app shows the saved notebook outputs; accuracy values were cross-checked only against the saved
+     per-split results.
+   - tools/build_research_data.py needs the original results folder, which is not in the ZIP; the bundled
+     data were built and checked in the working folder only.
+   - No daily temperature or rainfall data were supplied, so none are shown; GDD is image-level only.
+   - The kg/ha unit of the source yield data is as stated by the project team; it is not recorded in the
+     GIS files and was not verified from metadata.
+   - The NDVI-based model is validated only on held-out points of the same two 2018 fields; it was not
+     validated on other farms, cultivars or seasons. In winter it improves only a little on the field average.
+   - Accessibility (screen readers, keyboard-only use) was not tested.

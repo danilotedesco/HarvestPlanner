@@ -1,0 +1,89 @@
+SWEET POTATO HARVEST PLANNER v0.14.0 — TEST AND CHECK RESULTS
+Date: 2026-11-21
+Environment: Linux container, Python 3.13, Streamlit 1.67.0, pandas 3, Chromium (Playwright, headless).
+Every check below was run; nothing is reported that was not run.
+
+1. AUTOMATED TESTS
+   python -m pytest  ->  312 passed (about 2 min 20 s)
+   Run in the working folder and again from a fresh unzip of sweetpotato_progressive_harvest_v0.14.0.zip
+   (312 passed both times).
+   New: tests/test_v0140.py (30 tests). Superseded v0.13.0 page-text tests were removed from test_v0130.py;
+   its data, accuracy and planning tests are kept and pass. No calculation test was changed.
+
+2. THE SIX HARVEST-PLANNING PAGES ARE UNCHANGED (default yield map)
+   - Screenshots of Field overview, Define harvest zones, Inspect, Harvest plan, Harvest outlook and Reports
+     at 1440x900 and 1024x768 compared pixel by pixel with the v0.13.0 screenshots (same plan settings):
+     same page heights; outside the sidebar and footer, 0 changed pixels on five pages; on Reports only the
+     PDF preview image differs (it prints v0.14.0).
+   - Default plan, Area 1, 3 zones: 14,239 boxes (as in v0.11.0-v0.13.0).
+   - PDFs (5 pages each) compared line by line with v0.13.0: identical text apart from the version number
+     and, with map B chosen for planning, the page name "Yield maps" (was "Yield estimation").
+                          production   boxes    (3 zones, 12 workers, 120 boxes per person per day)
+     Area 1, map A        356.0 t      14,239
+     Area 2, map A        585.6 t      23,424
+     Area 1, map B        353.6 t      14,145
+     Area 2, map B        596.9 t      23,875
+   - Both yield sources tested for both areas through zones, production, boxes, working days, Field
+     overview, outlook and the PDF; switching back restores map A exactly; viewing the maps (sampling-point
+     toggle) does not change the planning source.
+
+3. NAVIGATION
+   Next chain clicked end to end: Field -> Weather -> Vegetation monitoring -> Crop growth -> Yield maps ->
+   Field overview -> Define harvest zones -> Inspect -> Harvest plan -> Harvest outlook -> Reports.
+   Same v0.12.0 button (primary, arrow icon, bottom of page). Area 1 / Area 2 kept across all pages.
+   Sidebar: "Growing season" (5 pages) and "Harvest planning" (6 pages).
+
+4. GROWING SEASON PAGES (both areas)
+   Field      no country map, no sampling-point toggle; location, season, planting, harvest, area,
+              cultivar Canadense, centre-pivot irrigation; experiment text.
+   Weather    station records: 14 summer / 13 winter days = the satellite-image days of the workbook
+              (datagrrow.xlsx = original_image_dates_and_GDD.xlsx, sheet GDD); checks: T_MED = (MED_MAX +
+              MED_MIN)/2, daily GDD = T_MED - 15, accumulated GDD equal to the published image GDD on the same
+              day; values 16.0-28.8 C. Units: degrees Celsius; GDD in degree-days, base 15 C.
+              No min-max band is drawn from these data (not daily highs/lows); one dot per station day only.
+              With an external file present, the band is labelled "NASA POWER (external estimate)" - checked
+              with a test fixture only; no external weather is bundled.
+   Vegetation selector above the map; whole-field vs sampling-point averages; fixed scale 0.10-0.85;
+              "Possible thin cloud" on winter images 3, 4, 6 only.
+   Crop growth Dx / M / Dy GDD equal the saved fit; estimated dates: summer Feb 22, Mar 06, Mar 17, 2018;
+              winter Dx not reliably determined (estimate Jul 13, before the reported planting Jul 15),
+              M Jul 29, Dy Aug 20, 2018; each date lies between its two bracketing images (gaps 5-15 days).
+   Yield maps two maps, same five classes; accuracy recomputed from rf_all_repeats.csv (article's rule:
+              lowest training CV MAE):
+                                         Area 1 (img 4, Mar 09)   Area 2 (img 11, Sep 05)
+                map model test MAE       7.51 t/ha                8.04 t/ha
+                field average, same split 9.57 t/ha               7.41 t/ha   -> Area 2 worse than baseline
+                typical over 20 splits   5.85 (5.61-6.12)         5.94 (5.31-6.88)
+                published AutoML (ref.)  XRT 2.63 / 5.61          XGBoost 4.61 / 5.83
+
+5. AREA 1 NDVI MAPS (Table C7, notebook v3 run 2026-11-21)
+   All 27 dates now have a full-field map (Area 1: 14 x 1,603 cells; Area 2: 13 x 1,614), every pixel valid.
+   - The 14 maps saved by the earlier run are identical in the new run.
+   - The NDVI at each sampling point equals the NDVI of the grid cell containing it (r = 1.00, every date).
+   - Summer maps: no QA60 or cloud-probability flags. Winter 3 / 4 / 6: QA60 822 / 1,614 / 1,614 pixels;
+     s2cloudless median 5 / 2 / 4 %, no sampling point above 40 % -> kept, marked "Possible thin cloud".
+   - The rerun reproduced every other output exactly (15 tables, RF splits, Gompertz, both yield maps:
+     zero difference).
+   - Dates and scene identifiers: as in Table 2 / Table 2b (exact granule matches); winter image 12 conflict
+     unchanged and stated.
+
+6. SCREENSHOTS AND OFFLINE USE
+   All five Growing season pages for Area 1 and Area 2 and the six planning pages, at 1440x900 and
+   1024x768, viewport and full page, from the unzipped copy: no browser page errors; no request to any
+   address other than the local app (fonts, maps and charts are bundled). The container has no internet
+   access for the app, so the app ran offline.
+   At 1440x900 the selector and the whole NDVI map are visible without scrolling; the two yield maps are
+   side by side. At 1024x768 panels stack; no overlapping controls or cut text were seen.
+
+7. WHAT COULD NOT BE DONE OR VERIFIED
+   - Daily minimum / maximum temperature: not in the supplied workbook (image days only, hourly means).
+     NASA POWER and Open-Meteo could not be reached from the build environment; the optional
+     tools/fetch_weather_nasa_power.py was syntax-checked but not run against the real service.
+   - Weather station identity (only "about 20 km from the fields" in the article) and the hourly data behind
+     the workbook were not available.
+   - Original SCP/QGIS NDVI per image is not available, so the reconstructed NDVI could only be compared
+     with the winter VALUE layer (r = 0.97 with image 3) and the published Gompertz parameters.
+   - Not run on macOS / VS Code or browsers other than headless Chromium; hover tooltips were checked in the
+     chart specifications, not by eye; accessibility (screen readers) not tested.
+   - The kg/ha unit of the source yield data is as stated by the project team, not from GIS metadata.
+   - The NDVI models are validated only on held-out points of the same two 2018 fields.

@@ -1,0 +1,57 @@
+# Mirrors views/theme.py (tests/test_design_system.py keeps them in sync).
+[theme]
+base = "light"
+primaryColor = "#B3122E"
+backgroundColor = "#FAFAF8"
+secondaryBackgroundColor = "#F3F3F0"
+textColor = "#1F2328"
+borderColor = "#E3E3DE"
+linkColor = "#B3122E"
+font = "Inter, sans-serif"                 # served from static/fonts (works offline; SIL OFL 1.1)
+headingFont = "Inter, sans-serif"
+baseRadius = "10px"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F3F3F0"
+greenColor = "#2E6B45"
+yellowColor = "#E2BD3E"
+orangeColor = "#D0662A"
+redColor = "#B3122E"
+grayColor = "#8C9097"
+chartCategoricalColors = ["#2E6B45", "#6852c6", "#3a80cf", "#D0662A", "#E2BD3E", "#8C9097"]
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-Regular.woff"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-Medium.woff"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-SemiBold.woff"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-Bold.woff"
+weight = 700
+style = "normal"
+
+[theme.sidebar]
+backgroundColor = "#F3F3F0"
+
+[server]
+maxUploadSize = 200
+enableStaticServing = true    # local Inter font files (static/fonts)
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"     # no developer menu during presentations

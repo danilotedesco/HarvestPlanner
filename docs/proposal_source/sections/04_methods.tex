@@ -1,0 +1,87 @@
+\section{Research Approach and Field Activities}
+\subsection{Study sites and scope}
+The proposed pilot will involve \TBD{two to three} commercial sweet-potato farms in Georgia, preferably in the Coastal Plain production region. Final sites, cultivars, field blocks, planting dates, and grower partners will be selected with UGA collaborators. The initial study should prioritize fields with reliable planting and management records and growers willing to share harvest timing, labor, and grade information. The number of farms and sampling intensity will be finalized after consultation with the UGA team and growers, based on field variability and available resources.
+
+\subsection{Progressive harvest concept}
+Progressive harvesting means that a farm does not assume all acreage should be harvested at once. Instead, field blocks or management zones are repeatedly assessed and assigned to one of four practical actions:
+\begin{enumerate}
+\item \textbf{Monitor:} crop is still developing; continue routine monitoring.
+\item \textbf{Test-dig:} field information indicates that a root sample could materially reduce uncertainty.
+\item \textbf{Harvest candidate:} root samples indicate that the grower's target commercial profile is being reached and the block is operationally feasible to harvest.
+\item \textbf{Revisit / defer:} the block is not yet at target, conditions are unsuitable, or harvest/postharvest capacity is constrained; set a next inspection date.
+\end{enumerate}
+This is a repeatable decision cycle, not a one-time maturity prediction.
+
+\subsection{Activity 1. Field and seasonal data collection}
+For each participating field or block, collect, where available:
+\begin{itemize}
+\item cultivar, transplant/planting date, field boundaries, row orientation, and block size;
+\item soil series or available soil information, irrigation method, and major management events;
+\item weather observations or gridded weather summaries, including rainfall and temperature; growing degree-day calculations will be explored using a documented base temperature selected with crop specialists;
+\item periodic field observations, including canopy closure/condition, stress symptoms, weeds, disease or pest observations, and unusual events;
+\item satellite time series (initially Sentinel-2 where cloud-free observations and field size permit) and UAV imagery only where it adds clear value and is feasible within the budget.
+\end{itemize}
+Remote-sensing variables may include vegetation indices and temporal indicators of canopy development or senescence. They will be interpreted as indirect indicators and evaluated against field observations and root samples. Imagery will not be treated as a direct measurement of below-ground roots.
+
+\subsection{Activity 2. Periodic test digging and commercial grading}
+Use a repeatable sampling protocol developed with UGA sweet-potato specialists and participating growers. UGA Bulletin 1489 recommends test digging short 50--100 ft row sections late in the season; this project will use that as a practical reference and refine the number and placement of samples according to field size and variability \parencite{UGA_B1489}.
+
+At each sampling event:
+\begin{enumerate}
+\item Select sampling locations within each management block, including representative and contrasting areas where appropriate.
+\item Record location, date, days after planting, recent weather, and field condition.
+\item Dig a defined row length using the grower's normal method where feasible; record the sampled row length and area.
+\item Count and weigh roots by the grower's commercial grades and record culls, defects, and oversized roots. Record individual root dimensions or weight on a subsample when practical.
+\item Photograph representative samples and document the grading standard or buyer specification used.
+\item Repeat sampling at intervals determined by crop stage and grower/Extension guidance, with closer intervals as the field approaches the expected harvest window.
+\end{enumerate}
+
+The project will explicitly distinguish U.S. No. 1 and other standard grades from buyer-specific categories. UGA's 65--75\% U.S. No. 1 figure will be treated as a benchmark to test, not an automatic trigger. A grower-defined target profile will be documented for each market or buyer.
+
+\subsection{Activity 3. Harvest-readiness assessment and seasonal interpretation}
+The analysis will combine:
+\begin{itemize}
+\item days after planting and thermal-time summaries;
+\item weather and irrigation/management context;
+\item temporal remote-sensing and field-observation indicators;
+\item root counts, weights, size distributions, grades, and defects from test digs.
+\end{itemize}
+Statistical models will first establish interpretable relationships and uncertainty. Depending on sample size, data may support regression, mixed-effects models, classification, or machine-learning comparisons. Model complexity will be limited by the amount and quality of field data. Validation will be performed by holding out sampling dates, blocks, or farms where feasible, rather than relying only on random splits of highly related observations.
+
+For each block, the output will summarize the observed commercial-grade distribution, its change between sampling dates, the uncertainty in the readiness assessment, and whether another test dig is recommended. If data are insufficient to estimate a reliable probability, the report will say so and present the observations without a misleading prediction.
+
+\subsection{Activity 4. Harvest-priority and operational planning}
+The decision aid will rank blocks using two separate dimensions:
+\begin{enumerate}
+\item \textbf{Crop readiness:} proximity to the grower's target commercial distribution, recent change in root size, and confidence in the sampling/model estimate.
+\item \textbf{Operational feasibility:} crew and equipment availability, expected daily harvest capacity, field access and trafficability, weather forecast, transport, curing/storage/packing capacity, and any grower-defined priority.
+\end{enumerate}
+The ranking will not automatically schedule harvest when operational conditions are unsuitable. The grower will be able to adjust priorities and record the final decision. A simple first version may use a transparent rules-based score rather than an opaque optimization algorithm.
+
+\begin{table}[H]
+\centering\small
+\caption{Illustrative decision categories for the grower report. Final thresholds will be calibrated with growers and UGA specialists.}
+\begin{tabularx}{\textwidth}{p{1.25in}YY}
+\toprule
+Status & Evidence / interpretation & Suggested action\\\midrule
+Monitor & Root profile remains below the grower's target or evidence is limited. & Continue monitoring; schedule next review.\\
+Test-dig & Crop/season indicators suggest readiness may be approaching, but root-size distribution is uncertain. & Test-dig a representative 50--100 ft row section or agreed sample.\\
+Harvest candidate & Test-dig results approach the grower's target grade distribution and operational capacity is available. & Consider harvesting this block or a defined portion.\\
+Defer / revisit & Readiness is not sufficient, weather/access is poor, or handling capacity is constrained. & Defer, document reason, and set a revisit date.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Activity 5. Compare recommendations with actual harvest outcomes}
+For harvested blocks, record harvest date, harvested area, total weight, grade distribution, culls, labor hours or crew size where growers are comfortable sharing, equipment/method, delays, and relevant postharvest observations. Compare the decision aid's recommended action and timing with actual grower decisions and outcomes. The evaluation will focus on decision usefulness and data quality, not claim causal yield improvements from a small pilot.
+
+\subsection{A practical seasonal report}
+Each participating grower will receive a short report with:
+\begin{itemize}
+\item field/block map and planting/management summary;
+\item a timeline of weather, crop observations, and key management events;
+\item remote-sensing trend plots where useful, with clear explanations of what they can and cannot indicate;
+\item test-dig dates, root-size/grade distributions, and changes between sampling rounds;
+\item current harvest-priority list, recommended next test-dig locations, and operational considerations;
+\item end-of-season observations and implications for next-season planning.
+\end{itemize}

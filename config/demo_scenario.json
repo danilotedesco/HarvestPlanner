@@ -1,0 +1,53 @@
+{
+  "description": "Presentation defaults, shared with the app: 12 people x 400 kg/person/day, 5 working days (Level 1 reproduces the original AREA_1/AREA_2 demonstration; provisional kg/ha). Level 2: decision engine on SYNTHETIC demo test digs and SYNTHETIC actual-harvest records.",
+  "scenario": {
+    "workers": 12,
+    "productivity_kg_per_person_day": 400.0,
+    "working_days": 5,
+    "yield_unit": "kg/ha",
+    "yield_unit_confirmed": false,
+    "quantiles": 4,
+    "connectivity": 8,
+    "row_sweep_direction": "east-west",
+    "dig_capacity_ha_per_day": null,
+    "run_to_completion": false,
+    "within_zone_order": "yield",
+    "row_bearing_deg": null,
+    "pass_width_m": null,
+    "start_far_side": false
+  },
+  "shared_crew_mode": "zones",
+  "bulking_basis": "as reported",
+  "dry_matter_fraction": 0.25,
+  "display_units": "metric",
+  "farm_name": "",
+  "test_digs": {
+    "records": "data/examples/synthetic_test_digs_DEMO.csv",
+    "blocks": "data/examples/synthetic_blocks_DEMO.csv",
+    "assess_as_of": "2026-09-25",
+    "rules": {
+      "target_us1_share": 0.65,
+      "max_jumbo_share": 0.2,
+      "min_samples": 3
+    },
+    "blocks_per_field": 3,
+    "block_row_bearing_deg": 90.0,
+    "growth_axis": "dap",
+    "calendar_start": "2026-09-25"
+  },
+  "operations": {
+    "workers": 12,
+    "kg_per_worker_day": 400.0,
+    "hours_per_day": 8.0,
+    "diggers": 0,
+    "dig_ha_per_digger_day": 2.0,
+    "haul_kg_per_day": null,
+    "curing_intake_kg_per_day": null,
+    "storage_remaining_kg": null,
+    "harvest_days_per_week": 6,
+    "horizon_days": 21,
+    "target_finish_days": 3
+  },
+  "field_status": {},
+  "actual_harvest": "data/examples/synthetic_actual_harvest_DEMO.csv"
+}

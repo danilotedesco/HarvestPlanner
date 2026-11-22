@@ -1,0 +1,56 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=0.78in,headheight=15pt]{geometry}
+\usepackage{setspace}\setstretch{1.08}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable,array,enumitem,graphicx,float}
+\usepackage{xcolor}
+\definecolor{ugaTeal}{HTML}{006D77}\definecolor{darkgray}{HTML}{444444}\definecolor{lightgray}{HTML}{EEF2F3}\definecolor{orange}{HTML}{B45F06}
+\usepackage[backend=biber,style=authoryear,sorting=nyt,maxbibnames=8]{biblatex}
+\addbibresource{references.bib}
+\usepackage[colorlinks=true,linkcolor=ugaTeal,citecolor=ugaTeal,urlcolor=ugaTeal,pdftitle={Progressive Harvesting for Georgia Sweet Potato Production}]{hyperref}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Georgia Vegetable Commission | Applied Research Proposal}\fancyhead[R]{\small Sweet Potato Progressive Harvesting}\fancyfoot[C]{\thepage}
+\usepackage{titlesec}\titleformat{\section}{\Large\bfseries\color{ugaTeal}}{\thesection}{.55em}{}\titleformat{\subsection}{\large\bfseries\color{darkgray}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\TBD}[1]{\textcolor{orange}{\textbf{[TO CONFIRM: #1]}}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.45in}
+{\large\bfseries UNIVERSITY OF GEORGIA \hfill APPLIED RESEARCH + EXTENSION}\par
+\vspace{0.18in}\hrule height 1.2pt\vspace{0.35in}
+{\Large\bfseries\color{ugaTeal} GEORGIA VEGETABLE COMMODITY COMMISSION}\par
+\vspace{0.35in}
+{\Huge\bfseries Progressive Harvesting for Georgia Sweet Potato Production}\par
+\vspace{0.18in}
+{\LARGE A field-based decision-support approach to harvest timing, field prioritization, labor planning, and growing-season insights}\par
+\vspace{0.45in}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.75in}Y}
+Project lead & Danilo Tedesco, \TBD{official UGA title, department, and appointment details}\\
+Co-investigators & \TBD{UGA sweet potato/vegetable Extension and research collaborators}\\
+Project period & 12 months proposed; align with Commission award period\\
+Commodity & Sweet potato\\
+Primary region & Georgia Coastal Plain, with trial sites to be confirmed\\
+Participating farms & \TBD{commercial grower partners and letters of support}\\
+Funding request & \TBD{amount and allowable budget categories to be confirmed with Commission/UGA}\\
+\end{tabularx}
+\vfill
+\begin{center}\colorbox{lightgray}{\parbox{0.88\textwidth}{\textbf{Project purpose.} Develop and field-evaluate a practical approach that helps growers decide \emph{when to begin, where to harvest next, how much to harvest, and what the season's field data indicate}—using crop monitoring together with test digging, commercial root grades, and real harvest capacity.}}\end{center}
+\vspace{0.18in}
+\begin{center}\parbox{0.90\textwidth}{\centering\small\color{darkgray}Working proposal for discussion with UGA collaborators and the Georgia Vegetable Commodity Commission. The document is a project concept, not an official Commission application form.}\end{center}
+\end{titlepage}
+\tableofcontents\clearpage
+\input{sections/01_summary}
+\input{sections/02_need}
+\input{sections/03_objectives}
+\input{sections/04_methods}
+\input{sections/05_extension}
+\input{sections/06_timeline_budget}
+\input{sections/07_team_risks}
+\printbibliography[title={References}]
+\end{document}

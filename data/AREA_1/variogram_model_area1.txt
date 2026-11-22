@@ -1,0 +1,13 @@
+Variogram model name: Variogram model
+Estimator: Traditional
+
+[1 Jan 2001, 1 Jan 2002):
+  Models:
+    Model type: Nugget
+        Nugget = 7.63971e+06
+    Model type: Spherical
+        Sill = 1.30163e+08
+        Minimum range = 412.086
+        Maximum range = 412.086
+        Azimuth = 0 degrees
+

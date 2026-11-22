@@ -1,0 +1,5 @@
+Sweet Potato Harvest Planner v0.11.0 — full test suite, 2026-11-20, Python 3.13.18
+Command: python -m pytest -q
+
+.....................                                                    [100%]
+237 passed in 67.00s (0:01:07)

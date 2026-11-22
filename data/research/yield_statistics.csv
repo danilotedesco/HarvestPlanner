@@ -1,0 +1,17 @@
+season,statistic,reconstructed,rounded,truncated,paper,match_rounded,match_truncated
+Summer,n,123.0,123.0,123.0,123.0,True,True
+Summer,mean,22.382248861788614,22.38,22.38,22.38,True,True
+Summer,min,5.6,5.6,5.6,5.6,True,True
+Summer,max,45.12,45.12,45.12,45.12,True,True
+Summer,SD (÷n),9.675640235052468,9.68,9.67,9.67,False,True
+Summer,SD (÷n−1),9.715213570905947,9.72,9.71,9.67,False,False
+Summer,SE (÷n),0.8724230995913267,0.87,0.87,0.87,True,True
+Summer,SE (÷n−1),0.8759913071194845,0.88,0.87,0.87,False,True
+Winter,n,100.0,100.0,100.0,100.0,True,True
+Winter,mean,36.3500335,36.35,36.35,36.35,True,True
+Winter,min,14.96,14.96,14.96,14.96,True,True
+Winter,max,58.60333,58.6,58.6,58.6,True,True
+Winter,SD (÷n),7.782727294264187,7.78,7.78,7.78,True,True
+Winter,SD (÷n−1),7.821935236585517,7.82,7.82,7.78,False,False
+Winter,SE (÷n),0.7782727294264187,0.78,0.77,0.77,False,True
+Winter,SE (÷n−1),0.7821935236585518,0.78,0.78,0.77,False,False

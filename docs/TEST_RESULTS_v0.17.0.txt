@@ -1,0 +1,107 @@
+SWEET POTATO HARVEST PLANNER v0.17.0 — TEST AND CHECK RESULTS
+Date: 2026-11-22
+Environment: Linux container, Python 3.13, Streamlit 1.67.0, Chromium (Playwright, headless).
+Every check below was run; nothing is reported that was not run. Section 9 lists what could not be checked.
+
+1. AUTOMATED TESTS
+   python -m pytest  ->  392 passed (about 4 min) in the working folder, and 392 passed again from a fresh unzip of
+   sweetpotato_progressive_harvest_v0.17.0.zip.
+   New: tests/test_v0170.py (34 tests): report signature (9 settings), file names, area message, sidebar,
+   wording on pages and in the PDF, Vegetation memory, Reset (data unchanged), Crop growth cards,
+   illustrations, Growing season PDF for both areas, report independence, demonstration values for
+   Monday 2026-11-30, NDVI production, phone-only CSS and table hint, button labels, no personal
+   configuration, requirements-tested.txt, release documents.
+   Earlier tests changed only where wording or layout changed on purpose: test_app_smoke and test_v0120
+   (new data-basis and legend wording), test_v0140 (Yield maps caption; crop-growth dates read from the
+   cards), test_v0150 (days after planting read from the cards), test_v0160 (version >= 0.16.0).
+   No calculation test changed.
+
+2. HARVEST-PLANNING CALCULATIONS UNCHANGED
+   Same numbers as v0.16.0 (tests and PDFs), start Monday 2026-11-30:
+                            boxes    working d  harvest d  calendar d  finish        production
+     Area 1, field samples  14,239   9.9        11         12          Fri Dec 11    356.0 t
+     Area 2, field samples  23,424   16.3       18         20          Sat Dec 19    585.6 t
+     Area 1, NDVI map       14,145   -          -          -           -             353.6 t
+     Area 2, NDVI map       23,875   -          -          -           -             596.9 t
+   Harvest Plan PDFs (both areas, both sources) compared with v0.16.0 made with the same start date:
+   230 / 246 numbers per file, all identical (the only new number is "2018" in the approved wording).
+   Text differences are only the approved wording (2018 harvest samples, hypothetical plan, proposed
+   inspection points). Pixel comparison: pages 2 and 4 differ only in the footer version. 5 pages each.
+
+3. REGRESSION SCREENSHOTS (v0.16.0 vs v0.17.0, main area without the sidebar)
+   v0.16.0 was re-run from its own ZIP on the same day, so default dates match.
+   Identical except the footer version (30 x 10 px): Field, Weather, Vegetation, Define harvest zones,
+     Harvest plan, Harvest outlook (1440x900 and 1024x768).
+   Changed as approved: Field overview (data-basis caption), Inspect (note and toggle wording; content
+     19-23 px lower), Yield maps (caption one line longer), Crop growth (graph and Dx/M/Dy cards side by
+     side; 1338 px tall instead of 1725 at 1440x900), Reports (Report 1 added above Report 2).
+   Sidebar: new "Reset demonstration"; names wrap below 1,200 px instead of being cut.
+   A first comparison against the stored v0.16.0 screenshots (taken 2026-11-21) also showed different
+   dates on Harvest plan and Outlook: caused by the default start date (today), not by code.
+
+4. BROWSER INTERACTION CHECKS (one session each, 31 checks)
+   Desktop 1440x900 31/31, desktop 1024x768 31/31, phone 375x812 31/31, phone 390x844 31/31,
+   phone 430x932 31/31. Each run:
+   - opens on Field; sidebar open on desktop, closed on phones; navigation through the sidebar;
+   - Vegetation: Classes view and an earlier image are kept after leaving the page;
+   - Reports: both empty at start; Report 1 created, preview shown, PDF downloaded (%PDF, 422 KB);
+     Report 2 created without replacing Report 1, PDF downloaded;
+   - yield source switched to the NDVI map: Report 2 marked out of date, Report 1 still current;
+     re-created Report 2 file name ends "_NDVI.pdf";
+   - switching to Area 2: both reports say "This report was made for Area 1. Create it again for Area 2.";
+   - 4 zones (Zone D appears), 2 zones, back to 3;
+   - Inspect: KML downloads with 9 points; "New random points" changes the coordinates;
+   - Harvest plan: 6 fewer workers moves completion Fri Dec 04 -> Wed Dec 16, back to 12 restores it;
+     a 1-day wait moves it to Sat Dec 05, back to 0 restores it;
+   - Outlook: crop condition "Still growing" accepted; Report 2 then marked out of date;
+   - Reset demonstration: back to Field, field-samples map, Continuous view, both reports cleared;
+   - no browser page errors; no request to any address other than the local app.
+
+5. PHONE LAYOUT (Chromium emulation: iPhone Safari user agent, touch, exact CSS sizes)
+   375x812, 390x844 and 430x932, both areas, all 11 pages reached with the red Next buttons:
+   - sidebar closed at load and after every page change; it opens with the arrow at the top left;
+   - no horizontal page overflow on any page; maps fit the width;
+   - Weather charts and Crop growth graph/cards stack;
+   - touch screens show "Tap the map for details" (mouse text hidden);
+   - tables wider than the screen show "Swipe sideways to see every column" (also after opening a
+     closed section; fixed during this check); Harvest plan and Outlook keep their existing
+     "scroll sideways" note;
+   - Next buttons 43 px tall; report buttons fit (label "Create the growing season PDF", fixed during
+     this check; the earlier label was cut at 375 and 390 px).
+   One error screen appeared once during the 430x932 run: it happened while a source file was being
+   edited with the app running (Streamlit reloading its code). The same run repeated without editing
+   had no error, and no other run showed it.
+
+6. REPORTS (PDF)
+   Growing Season PDF, both areas: 5 pages, US Letter, numbered sections Field, Weather, Vegetation,
+   Crop growth, Yield maps, Data sources and limitations; text extracted and checked against the data
+   (tests); Area 2 states that the NDVI model did worse than the field average (8.04 vs 7.41 t/ha).
+   Harvest Plan PDF, both areas and both sources: see section 2. File names:
+     Sweet-Potato-Growing-Season_Area-1_Summer-2018.pdf, ..._Area-2_Winter-2018.pdf
+     Sweet-Potato-Harvest-Plan_Area-1_3-zones_2026-11-30.pdf (+ "_NDVI" with the NDVI map).
+   Creating one report never replaces the other (test and browser).
+
+7. FROM THE UNZIPPED ARCHIVE, OFFLINE, PACKAGE, CREDENTIALS
+   From a fresh unzip of the ZIP: the test suite (section 1); 154 screenshots (Growing season 40 and
+   harvest planning 48 at 1440x900 and 1024x768, both areas; phone 66 at 375x812, 390x844 and 430x932,
+   both areas, all 11 pages via Next) with 0 page errors; the six example PDFs (start 2026-11-30), text
+   identical to the PDFs checked in sections 2 and 6.
+   All screenshot and interaction runs: 0 requests outside the local app (fonts, charts, maps bundled).
+   The app needs no Earth Engine and no internet. Notebooks use YOUR_EARTH_ENGINE_PROJECT_ID; the real
+   project ID is not in the package (test). No passwords, keys or tokens (search of the package).
+   The ZIP excludes __pycache__ and .pytest_cache. Earlier ZIPs unchanged:
+     v0.15.0 4274d86a57484f52e009b472119f636f, v0.16.0 76bb86a23e5c409ff2a63768c7f72abb.
+
+8. COLOUR AND CONTRAST
+   No colour changed. Known (documented, not changed): grey caption text 4.3:1 on the sidebar and table
+   header background (AA asks 4.5:1).
+
+9. NOT VERIFIED
+   - Safari on a physical iPhone (only Chromium emulation with an iPhone user agent was available; Safari's
+     PDF viewer, download and touch behaviour may differ). Please run the 5-minute check in DEPLOYMENT.md.
+   - A fresh "pip install" (no network in the test container); macOS; Python 3.11 / 3.12; browsers other
+     than Chromium; screen readers.
+   - Botanical accuracy of the illustrations was checked against MSU Extension P2809 and the UNESP
+     description of Canadense, not by a crop specialist.
+   - NASA POWER weather is a gridded estimate, not the study's station; crop-growth dates are interpolated
+     between images 5-15 days apart.

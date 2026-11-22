@@ -1,0 +1,6 @@
+NASA POWER daily point data, community AG, local solar time. Parameters: T2M, T2M_MAX, T2M_MIN, PRECTOTCORR, RH2M
+Retrieved: 2026-11-21 19:33 UTC
+Requests:
+  https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M&community=AG&longitude=-50.43326&latitude=-22.02396&start=20180119&end=20180607&format=JSON&time-standard=LST
+  https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M&community=AG&longitude=-50.43155&latitude=-22.02182&start=20180601&end=20181109&format=JSON&time-standard=LST
+Gridded estimate (MERRA-2 based, ~0.5 x 0.625 deg) for each field centre, NOT the weather station used in the article. Independent GDD = max((T2M_MAX + T2M_MIN)/2 - 15, 0), accumulated from planting; published GDD values unchanged.

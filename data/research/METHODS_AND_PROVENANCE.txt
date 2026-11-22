@@ -1,0 +1,70 @@
+SWEET POTATO NDVI RECONSTRUCTION — METHODS AND PROVENANCE
+Generated: 2026-11-21 05:01 UTC
+Article: Tedesco et al. (2021) European Journal of Agronomy 129:126337, doi:10.1016/j.eja.2021.126337
+
+SOFTWARE
+Python 3.13.18 | numpy 2.4.6 | pandas 2.2.3 | geopandas 1.2.0
+scipy 1.16.3 | scikit-learn 1.6.1 | matplotlib 3.10.0 | earthengine-api 1.7.39
+
+SETTINGS
+Earth Engine project: the author's project (ID withheld in the distributed copy, v0.17.0) | collection: COPERNICUS/S2_HARMONIZED (L1C TOA) | cloud flags: QA60 bits 10/11 and COPERNICUS/S2_CLOUD_PROBABILITY > 40 %
+Random Forest: {'n_estimators': 100, 'min_samples_leaf': 5, 'max_features': 1.0, 'bootstrap': True, 'n_jobs': -1} | repeats: 20 | test size: 0.2 | CV folds: 5 | base seed: 2021
+Map reference images: {'Summer': 4, 'Winter': 11}
+
+LABELS
+REPRODUCED     same data and method as the article (yield statistics, kriging maps and class areas, image metadata)
+RECONSTRUCTED  article method with new code/models: Earth Engine L1C NDVI instead of SCP/QGIS; Random Forest instead of H2O AutoML
+IMPROVED       analyses beyond the article (Part C): error distributions and baselines, multi-date models, bootstrap, cloud and map uncertainty
+
+DATA SOURCES (input package v2)
+- AREA_1 / AREA_2 original shapefiles (points with Prod/prod in kg/ha; 10 m grid; kriging slices; variogram files)
+- original_image_dates_and_GDD.xlsx (27 acquisitions, granule IDs, sun angles, accumulated GDD)
+- supplementary_model_results.pptx (H2O AutoML results; parsed directly)
+- paper_reference_values.csv (values only available in the PDF, with page references; used only for comparison)
+
+KEY METHOD CHOICES
+1. Scenes are identified by GRANULE_ID from the workbook; no nearby date is ever substituted.
+2. NDVI = (B8 - B4)/(B8 + B4) from L1C TOA reflectance (DN/10000), sampled in the scene's own 10 m UTM grid.
+3. No cloud mask in the reconstruction (the article used scenes it judged cloud-free); cloud flags are stored per pixel (Part C4).
+4. GDD values are the workbook's image-level accumulated GDD, unchanged. Daily weather data were not available.
+5. Winter image 12: scene 2018-09-10 (granule ID), Excel date 2018-10-09, GDD 870.07 belongs to 9 October.
+   Main analysis keeps 870 GDD as published; a sensitivity Gompertz fit without image 12 is reported (decision 2026-11-20).
+6. Gompertz: unweighted nonlinear least squares on the mean NDVI per image; SE from the covariance matrix; Dx, Dy analytic.
+7. Random Forest: NDVI only, one model per season and image. The same N train/test splits (by sample ID) are reused for all dates of a season.
+   Training MAE = 5-fold CV MAE inside the training set; the selected repeat has the lowest training CV MAE (article rule).
+   These are NEW model runs, not the original AutoML models.
+8. Maps: the selected RF model of the reference date applied to NDVI at the 10 m grid cell centres.
+   C7: full-field NDVI sampled the same way for every image of both areas (maps only; no models changed).
+   Kriging is interpolated from the same samples: map agreement is NOT independent validation.
+
+ASSUMPTIONS AND LIMITS
+- NDVI only. The article's best winter result (GNDVI, 440 GDD, 3.06/5.12 t/ha) is context, not an NDVI result.
+- NDVI describes the canopy; it does not measure storage roots directly.
+- Two fields, one region (Herculândia, SP, Brazil), one year, cultivar Canadense: no validation elsewhere is claimed.
+- The GDD phases (<200, 200-500, >500) are empirical for this study, not general thresholds.
+
+ISSUE LOG
+[1] (minor) Field area: Summer: the article reports 16.08 ha; the original 10 m grid covers 16.03 ha. No surveyed boundary was supplied.
+      -> The 10 m grid is used as the field extent.
+[2] (minor) Field area: Winter: the article reports 16.23 ha; the original 10 m grid covers 16.14 ha. No surveyed boundary was supplied.
+      -> The 10 m grid is used as the field extent.
+[3] (reporting) Semivariogram units: The article prints the nugget and partial sill without exponents and with unit "m". The model files are in (kg/ha)^2: summer partial sill 1.30e8 = 130.2 (t/ha)^2 (printed 1.30), winter nugget 1.75 (kg/ha)^2 ≈ 0 (printed 1.74).
+      -> The supplied kriging surfaces are used as they are. No variogram is refitted.
+[4] (minor) Table 3 rounding: The published SD/SE equal the population SD (÷n) truncated, not rounded, to 2 decimals (e.g. winter SE 0.7783 → 0.77).
+      -> Both conventions are reported in Table 1.
+[5] (major) Acquisition date: Winter image 12: Excel date 2018-10-09 but granule ID L1C_T22KEA_A016809_20180910T133815 is 2018-09-10 (looks like a day/month swap). With the granule date, the workbook GDD (870.1) implies 65.1 GDD/day since the previous image, which is impossible. The GDD was computed for the Excel date (9.6 GDD/day).
+      -> The scene is identified from the granule ID. The published GDD is kept in the main analysis (decision 2026-11-20), and a sensitivity fit without this image is reported.
+[6] (major) Winter planting date: 4 winter acquisitions (2018-06-27, 2018-07-02, 2018-07-07, 2018-07-12) come before the planting date in the article (15 July 2018) but already have 74.5–177.2 GDD. At the observed ~8–10 GDD/day, the accumulation would have started around 19–20 June (inference only). The same check for summer gives ~2 February, which matches the article.
+      -> The workbook GDD is kept. No planting date is assumed or changed.
+[7] (info) GDD sheet: The GDD sheet only has rows for the acquisition days. TEMP_MAX/TEMP_MIN are sums of 24 hourly values, and MED_MAX/MED_MIN are means of hourly maxima/minima, not daily Tmax/Tmin as in Eq. 1 of the article.
+      -> Accumulated GDD can't be recomputed. The image-level values are used as published.
+[8] (minor) Article vs presentation: Winter NDVI at 544 GDD: article 4.60/5.82 t/ha, presentation 4.61/5.83. The same −0.01 pattern holds for other quoted values (GNDVI 766 GDD, SAVI 1047 GDD), consistent with truncation in the article.
+      -> Presentation values are used as the reference; both are shown.
+[9] (minor) Winter yield-class areas in the article: Section 3.3 quotes winter class areas (low 1.49 %, intermediate 33.15 %, high 65.36 %, very high 3.54 %; sum 103.5 %). Only "intermediate" matches the observed kriging map. The other three match the kriging ± the quoted differences, i.e. they appear to come from the estimated GNDVI map.
+      -> Class areas are recomputed from the supplied kriging surface (Table 9b).
+[10] (check) Cloud flags: Cloud flags at sampling points: Winter img 3: QA60 51, s2cloudless>40% 0; Winter img 4: QA60 100, s2cloudless>40% 0; Winter img 6: QA60 100, s2cloudless>40% 0
+      -> Kept in the reconstruction (the article used whole scenes). Part C repeats the growth curve without them.
+[11] (info) Winter grid VALUE: Unidentified attribute in AREA_2/gride_utm.shp (mean 0.152). Best NDVI correlation r = 0.966 (image 3).
+      -> Not used in any analysis.
+[12] (info) Full-field NDVI: Full-field 10 m NDVI maps saved for 27 images (13 newly extracted in C7).
+      -> Same processing as the B5 maps; nothing interpolated.

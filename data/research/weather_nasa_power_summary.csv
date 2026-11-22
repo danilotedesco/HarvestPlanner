@@ -1,0 +1,3 @@
+season,field_id,lat,lon,planting,planting_source,harvest,days,days_missing,days_inconsistent,tmin_mean_c,tmax_mean_c,tmean_mean_c,tmin_lowest_c,tmax_highest_c,rain_total_mm,rain_days_ge_1mm,rh_mean_pct,gdd_nasa_at_harvest
+Summer,AREA_1,-22.02396,-50.43326,2018-02-02,article,2018-05-31,119,0,0,18.504621848739493,28.222605042016813,23.063865546218487,7.28,31.94,344.32000000000005,41,79.95344537815127,997.3900000000006
+Winter,AREA_2,-22.02182,-50.43155,2018-06-15,corrected by the author (article: 2018-07-15),2018-11-02,141,0,0,16.019290780141844,28.422411347517727,21.780921985815603,5.48,34.14,424.51,37,68.17262411347518,1023.04
